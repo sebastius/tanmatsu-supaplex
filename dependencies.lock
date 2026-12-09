@@ -1,73 +1,45 @@
 dependencies:
   badgeteam/badge-bsp:
-    component_hash: 531b6d23619bb451c5e4226033559b9cab92c918103f99836db59fb75f5ffff9
     dependencies:
-    - name: idf
-      require: private
-      version: '>=5.5.1'
     - name: badgeteam/mch2022-rp2040
-      registry_url: https://components.espressif.com
-      require: private
       rules:
       - if: target == esp32
       version: =0.0.2
     - name: espressif/cmake_utilities
-      registry_url: https://components.espressif.com
-      require: private
       version: 0.*
     - name: espressif/esp_lcd_ili9341
-      registry_url: https://components.espressif.com
-      require: private
       version: =2.0.2
     - name: espressif/esp_lcd_st7703
-      registry_url: https://components.espressif.com
-      require: private
       rules:
       - if: target == esp32p4
       version: =2.0.2
     - name: espressif/esp_lcd_touch_gt911
-      registry_url: https://components.espressif.com
-      require: private
       version: =1.2.0~3
     - name: espressif/led_strip
-      registry_url: https://components.espressif.com
-      require: private
       version: =3.0.3
+    - name: idf
+      version: '>=5.5.1'
     - name: nicolaielectronics/bmi270
-      registry_url: https://components.espressif.com
-      require: private
       version: =1.0.1
     - name: nicolaielectronics/es8156
-      registry_url: https://components.espressif.com
-      require: private
       version: =0.1.0
     - name: nicolaielectronics/mipi_dsi_abstraction
-      registry_url: https://components.espressif.com
-      require: private
       rules:
       - if: target == esp32p4
       version: =2.0.1
     - name: nicolaielectronics/mpr121
-      registry_url: https://components.espressif.com
-      require: private
       version: =0.0.2
     - name: nicolaielectronics/ssd1619
-      registry_url: https://components.espressif.com
-      require: private
       version: =1.0.1
     - name: nicolaielectronics/tanmatsu_coprocessor
-      registry_url: https://components.espressif.com
-      require: private
       rules:
       - if: target == esp32p4
       version: =0.8.0
     - name: nicolaielectronics/tca8418
-      registry_url: https://components.espressif.com
-      require: private
       version: =1.0.0
     source:
-      registry_url: https://components.espressif.com/
-      type: service
+      path: ../../components/badge-bsp
+      type: local
     targets:
     - esp32
     - esp32p4
@@ -93,7 +65,7 @@ dependencies:
       require: private
       version: '>=4.1'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 0.5.3
   espressif/esp_lcd_ek79007:
@@ -123,7 +95,7 @@ dependencies:
       require: private
       version: '>=4.4'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 2.0.2
   espressif/esp_lcd_ili9881c:
@@ -177,7 +149,7 @@ dependencies:
       require: private
       version: '>=5.4'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     targets:
     - esp32p4
@@ -203,7 +175,7 @@ dependencies:
       require: private
       version: '>=5.2'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 1.2.0~3
   espressif/led_strip:
@@ -213,7 +185,7 @@ dependencies:
       require: private
       version: '>=5.0'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 3.0.3
   espressif/usb:
@@ -265,7 +237,7 @@ dependencies:
     component_hash: 4eba2761d6fc2ea032c3e5321e594680f0a47a53ae76323a129628e16af38a0c
     dependencies: []
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 1.0.1
   nicolaielectronics/es8156:
@@ -279,7 +251,7 @@ dependencies:
       require: private
       version: '>=5.3'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 0.1.0
   nicolaielectronics/mipi_dsi_abstraction:
@@ -305,7 +277,7 @@ dependencies:
       require: private
       version: '>=5.5.1'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     targets:
     - esp32p4
@@ -321,7 +293,7 @@ dependencies:
       require: private
       version: '>=5.4'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 0.0.2
   nicolaielectronics/ssd1619:
@@ -331,7 +303,7 @@ dependencies:
       require: private
       version: '>=5.5.1'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 1.0.1
   nicolaielectronics/tanmatsu_coprocessor:
@@ -345,7 +317,7 @@ dependencies:
       require: private
       version: '>=5.3'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     targets:
     - esp32p4
@@ -361,7 +333,7 @@ dependencies:
       require: private
       version: '>=5.4'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 1.0.0
   robotman2412/pax-gfx:
@@ -377,6 +349,6 @@ direct_dependencies:
 - espressif/usb_host_hid
 - idf
 - robotman2412/pax-gfx
-manifest_hash: 8b2dd3ecbc6804a6b56a6bf61482426320f5954bf4931a55a9688fd0e2af0ea3
+manifest_hash: 501b285446abb7517cc9cf42b8724abd27fab8abfa66cb923d25d66a0c46b377
 target: esp32p4
 version: 3.0.0

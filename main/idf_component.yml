@@ -1,6 +1,8 @@
 dependencies:
   idf: ">=5.5.1"
-  badgeteam/badge-bsp: "=2.0.3"
+  badgeteam/badge-bsp:
+    version: "*"
+    override_path: "../../../components/badge-bsp"
   robotman2412/pax-gfx: "=2.2.2"
   usb_host_hid: "^1.2.1"
   badgeteam/hid-host: "^0.3.0"

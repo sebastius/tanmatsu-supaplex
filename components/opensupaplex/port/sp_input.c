@@ -252,6 +252,12 @@ static void handle_navigation(const bsp_input_event_args_navigation_t* nav) {
             break;
         case BSP_INPUT_NAVIGATION_KEY_SPACE_M:
             badge_space(2, nav->state);
+#if defined(CONFIG_BSP_TARGET_WHY2025)
+            // A quick tap can go down and up between two looks of the menu: keep it as a click.
+            if (nav->state && !gIsGameRunning) {
+                mouse_clicks |= 1;
+            }
+#endif
             key_event(K_SPACE, nav->state);
             break;
         case BSP_INPUT_NAVIGATION_KEY_SPACE_R:
@@ -581,7 +587,14 @@ void sp_input_pointer(int* x, int* y, uint8_t* left, uint8_t* right) {
     *x = (int)lroundf(pointer_x);
     *y = (int)lroundf(pointer_y);
     // Out of a level the left and right space bars are the mouse buttons.
-    const uint8_t spaces = gIsGameRunning ? 0 : badge_spaces;
+    uint8_t spaces = gIsGameRunning ? 0 : badge_spaces;
+#if defined(CONFIG_BSP_TARGET_WHY2025)
+    // The WHY2025 has one space bar (sent as the middle one) and no left/right
+    // bars: out of a level it is the left button, and Right Alt the right one.
+    if (!gIsGameRunning) {
+        spaces = (uint8_t)(((badge_spaces & 2) ? 1 : 0) | (down[0x80 | 0x38] ? 4 : 0));
+    }
+#endif
     *left                = (spaces & 1) || (mouse_buttons & 1) || (mouse_clicks & 1);
     *right               = (spaces & 4) || (mouse_buttons & 2) || (mouse_clicks & 2);
     mouse_clicks         = 0;

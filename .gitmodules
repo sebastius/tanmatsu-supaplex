@@ -1,6 +1,7 @@
 [submodule "components/opensupaplex/open-supaplex"]
 	path = components/opensupaplex/open-supaplex
-	url = https://github.com/sergiou87/open-supaplex.git
+	url = https://github.com/sebastius/open-supaplex.git
+	branch = why2025
 [submodule "components/libxmp/libxmp"]
 	path = components/libxmp/libxmp
 	url = https://github.com/libxmp/libxmp.git

@@ -38,7 +38,9 @@ SHELL := /usr/bin/env bash
 
 # Set IDF_TARGET based on device name
 
-ifeq ($(DEVICE), tanmatsu)
+ifeq ($(DEVICE), why2025)
+IDF_TARGET ?= esp32p4
+else ifeq ($(DEVICE), tanmatsu)
 IDF_TARGET ?= esp32p4
 else ifeq ($(DEVICE), konsool)
 IDF_TARGET ?= esp32p4
