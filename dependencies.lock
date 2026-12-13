@@ -17,6 +17,14 @@ dependencies:
       version: =1.2.0~3
     - name: espressif/led_strip
       version: =3.0.3
+    - name: espressif/usb
+      rules:
+      - if: target == esp32p4
+      version: ^1.6.1
+    - name: espressif/usb_host_uac
+      rules:
+      - if: target == esp32p4
+      version: ^1.5.1
     - name: idf
       version: '>=5.5.1'
     - name: nicolaielectronics/bmi270
@@ -229,6 +237,34 @@ dependencies:
     - esp32s31
     - linux
     version: 1.2.1
+  espressif/usb_host_uac:
+    component_hash: ee6aded5deb8f74427331b7d78560c0f995715ced33d6e411b9b1af7662f05b3
+    dependencies:
+    - name: espressif/cmake_utilities
+      registry_url: https://components.espressif.com
+      require: private
+      version: 0.5.*
+    - name: idf
+      require: private
+      version: '>=5.0'
+    - name: espressif/usb
+      registry_url: https://components.espressif.com
+      require: public
+      rules:
+      - if: idf_version >=6.0
+      - if: target not in ["linux"]
+      version: ^1.0.0
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32s2
+    - esp32s3
+    - esp32s31
+    - esp32p4
+    - esp32h4
+    - linux
+    version: 1.5.1
   idf:
     source:
       type: idf
